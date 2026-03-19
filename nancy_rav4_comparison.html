@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nancy's RAV4 Comparison</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F5F2EE;
+    --surface: #FDFCFA;
+    --surface2: #F0EDE8;
+    --ink: #1C1A17;
+    --ink2: #4A4540;
+    --ink3: #7A7068;
+    --accent: #C0392B;
+    --accent-soft: #F9ECEB;
+    --green: #2E6E4A;
+    --green-soft: #EAF3EE;
+    --amber: #7A5A10;
+    --amber-soft: #FBF4E2;
+    --gold: #9A6F2E;
+    --gold-soft: #FBF5E8;
+    --border: rgba(28,26,23,0.10);
+    --border-strong: rgba(28,26,23,0.20);
+    --radius: 10px;
+    --radius-lg: 16px;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.6;
+    padding: 2rem 1rem 4rem;
+  }
+
+  .page { max-width: 1100px; margin: 0 auto; }
+
+  header {
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .header-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink3);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.1;
+  }
+
+  h1 em { color: var(--accent); font-style: italic; }
+
+  .header-meta { margin-top: 0.75rem; font-size: 13px; color: var(--ink3); }
+
+  .intro-blurb {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--ink);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 2.5rem;
+    font-size: 14px;
+    color: var(--ink2);
+    line-height: 1.7;
+  }
+
+  .intro-blurb strong { color: var(--ink); font-weight: 600; }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-strong);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .section-title .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* ── AutoCheck Summary Banner ── */
+  .autocheck-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .ac-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .ac-header {
+    padding: 1rem 1.25rem 0.75rem;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ac-car-num { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink3); font-weight: 500; margin-bottom: 0.2rem; }
+  .ac-title { font-family: 'DM Serif Display', serif; font-size: 1.05rem; }
+  .ac-vin { font-size: 11px; color: var(--ink3); font-family: monospace; margin-top: 3px; }
+
+  .ac-body { padding: 1rem 1.25rem; }
+
+  .ac-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    gap: 0.75rem;
+  }
+
+  .ac-row:last-child { border-bottom: none; }
+  .ac-label { color: var(--ink3); flex-shrink: 0; }
+  .ac-value { font-weight: 500; text-align: right; }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 9px;
+    border-radius: 9999px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .pill.clean   { background: var(--green-soft); color: var(--green); }
+  .pill.warn    { background: var(--amber-soft); color: var(--amber); }
+  .pill.bad     { background: var(--accent-soft); color: var(--accent); }
+  .pill.neutral { background: var(--surface2); color: var(--ink2); }
+
+  .ac-flag {
+    margin-top: 0.75rem;
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    line-height: 1.5;
+    display: flex;
+    gap: 6px;
+    align-items: flex-start;
+  }
+
+  .ac-flag.warn { background: var(--amber-soft); color: var(--amber); }
+  .ac-flag.bad  { background: var(--accent-soft); color: var(--accent); }
+  .ac-flag.good { background: var(--green-soft); color: var(--green); }
+
+  /* ── Service Timeline ── */
+  .timelines-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .timeline-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .timeline-header {
+    padding: 0.875rem 1.25rem;
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .timeline-header .th-num { font-size: 11px; opacity: 0.5; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.2rem; }
+  .timeline-header .th-title { font-family: 'DM Serif Display', serif; font-size: 1rem; }
+
+  .timeline-body { padding: 0.75rem 1.25rem; }
+
+  .t-event {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 0.5rem;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12.5px;
+    align-items: flex-start;
+  }
+
+  .t-event:last-child { border-bottom: none; }
+  .t-date { color: var(--ink3); font-size: 12px; padding-top: 1px; }
+  .t-detail { color: var(--ink2); line-height: 1.45; }
+  .t-detail strong { color: var(--ink); font-weight: 500; display: block; font-size: 12px; }
+  .t-detail .tag { font-size: 11px; }
+
+  .t-flag { background: var(--amber-soft); }
+  .t-flag .t-date, .t-flag .t-detail { color: var(--amber); }
+  .t-accident { background: var(--accent-soft); }
+  .t-accident .t-date, .t-accident .t-detail { color: var(--accent); }
+
+  /* ── Priority Table ── */
+  .priority-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 2.5rem;
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .priority-table thead tr { background: var(--ink); color: #fff; }
+
+  .priority-table th {
+    padding: 14px 16px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+
+  .priority-table th:first-child { width: 20%; }
+
+  .priority-table tbody tr { border-bottom: 1px solid var(--border); }
+  .priority-table tbody tr:last-child { border-bottom: none; }
+  .priority-table tbody tr:hover { background: var(--surface2); transition: background 0.15s; }
+
+  .priority-table td { padding: 13px 16px; vertical-align: top; font-size: 14px; }
+  .priority-table td:first-child { font-weight: 500; font-size: 13px; color: var(--ink2); }
+
+  .badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 9999px; font-size: 12px; font-weight: 500; line-height: 1.4; }
+  .badge.good    { background: var(--green-soft); color: var(--green); }
+  .badge.warn    { background: var(--amber-soft); color: var(--amber); }
+  .badge.bad     { background: var(--accent-soft); color: var(--accent); }
+  .badge.neutral { background: var(--surface2); color: var(--ink2); }
+
+  .cell-note { font-size: 12px; color: var(--ink3); margin-top: 5px; line-height: 1.45; }
+
+  /* ── Pros/Cons Cards ── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .car-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .card-header {
+    padding: 1.25rem 1.25rem 1rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface2);
+  }
+
+  .card-car-num { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink3); font-weight: 500; margin-bottom: 0.3rem; }
+  .card-title { font-family: 'DM Serif Display', serif; font-size: 1.1rem; line-height: 1.2; margin-bottom: 0.4rem; }
+  .card-vitals { display: flex; gap: 0.5rem; flex-wrap: wrap; font-size: 12px; color: var(--ink3); }
+
+  .card-body { padding: 1rem 1.25rem; }
+
+  .pc-section-label {
+    font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600;
+    margin-bottom: 0.5rem; margin-top: 1rem;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .pc-section-label:first-child { margin-top: 0; }
+  .pc-section-label.pros { color: var(--green); }
+  .pc-section-label.cons { color: var(--accent); }
+  .pc-section-label.flags { color: var(--amber); }
+
+  .pc-item { display: flex; gap: 0.5rem; margin-bottom: 0.55rem; font-size: 13px; line-height: 1.5; color: var(--ink2); align-items: flex-start; }
+
+  .pc-icon {
+    flex-shrink: 0; width: 16px; height: 16px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 700; margin-top: 2px;
+  }
+  .pc-icon.pro  { background: var(--green-soft); color: var(--green); }
+  .pc-icon.con  { background: var(--accent-soft); color: var(--accent); }
+  .pc-icon.flag { background: var(--amber-soft); color: var(--amber); }
+
+  /* ── Warranty ── */
+  .warranty-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .warranty-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+  }
+
+  .warranty-label { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink3); font-weight: 500; margin-bottom: 0.25rem; }
+  .warranty-title { font-family: 'DM Serif Display', serif; font-size: 1.05rem; margin-bottom: 0.75rem; }
+
+  .warranty-row { display: flex; justify-content: space-between; font-size: 13px; padding: 6px 0; border-bottom: 1px solid var(--border); gap: 0.5rem; }
+  .warranty-row:last-of-type { border-bottom: none; }
+  .warranty-row .wl { color: var(--ink3); }
+  .warranty-row .wv { font-weight: 500; text-align: right; }
+
+  .warranty-note { margin-top: 0.75rem; font-size: 12px; color: var(--ink3); line-height: 1.5; padding: 8px 10px; background: var(--surface2); border-radius: 6px; }
+
+  /* ── Full Specs ── */
+  .specs-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    margin-bottom: 2.5rem;
+    font-size: 13.5px;
+  }
+
+  .specs-table thead tr { background: var(--surface2); }
+  .specs-table th { padding: 12px 16px; text-align: left; font-size: 12px; font-weight: 600; color: var(--ink2); border-bottom: 1px solid var(--border-strong); }
+  .specs-table .group-row td { background: var(--ink); color: #fff; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; padding: 7px 16px; }
+  .specs-table td { padding: 10px 16px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .specs-table tbody tr:last-child td { border-bottom: none; }
+  .specs-table td:first-child { color: var(--ink3); font-size: 13px; }
+  .specs-table td:not(:first-child) { font-weight: 500; }
+
+  .check { color: var(--green); }
+  .cross { color: var(--accent); }
+  .flag-text { color: var(--amber); }
+
+  /* ── Questions ── */
+  .questions-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--gold);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .questions-box h3 { font-family: 'DM Serif Display', serif; font-size: 1.1rem; margin-bottom: 0.75rem; color: var(--gold); }
+
+  .q-item { display: flex; gap: 0.6rem; font-size: 13.5px; color: var(--ink2); margin-bottom: 0.5rem; line-height: 1.5; align-items: flex-start; }
+  .q-num { background: var(--gold-soft); color: var(--gold); font-size: 11px; font-weight: 600; min-width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+
+  /* ── Links ── */
+  .links-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-bottom: 2.5rem; }
+
+  .carmax-link { display: block; background: var(--ink); color: #fff; border-radius: var(--radius); padding: 1rem 1.25rem; text-decoration: none; transition: opacity 0.15s; }
+  .carmax-link:hover { opacity: 0.85; }
+  .carmax-link .cl-label { font-size: 11px; opacity: 0.5; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.25rem; }
+  .carmax-link .cl-name { font-family: 'DM Serif Display', serif; font-size: 1rem; }
+  .carmax-link .cl-vin { font-size: 11px; opacity: 0.4; font-family: monospace; margin-top: 3px; }
+  .carmax-link .cl-arrow { margin-top: 0.5rem; opacity: 0.4; font-size: 1.1rem; }
+
+  footer { border-top: 1px solid var(--border-strong); padding-top: 1.25rem; font-size: 12px; color: var(--ink3); line-height: 1.6; }
+
+  @media (max-width: 768px) {
+    .autocheck-grid, .timelines-grid, .cards-grid, .warranty-grid, .links-row { grid-template-columns: 1fr; }
+  }
+
+  /* ── Nancy Dashboard ── */
+  .nancy-dashboard {
+    background: var(--ink);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    margin-bottom: 2.5rem;
+    color: #fff;
+  }
+
+  .nancy-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.45;
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+  }
+
+  .nancy-headline {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.6rem;
+    margin-bottom: 0.35rem;
+    line-height: 1.2;
+  }
+
+  .nancy-sub {
+    font-size: 13px;
+    opacity: 0.5;
+    margin-bottom: 1.75rem;
+  }
+
+  /* Car summary strips */
+  .nancy-cars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .nancy-car {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.25rem 1rem;
+  }
+
+  .nancy-car-label {
+    font-size: 11px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    opacity: 0.45;
+    margin-bottom: 0.25rem;
+    font-weight: 500;
+  }
+
+  .nancy-car-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.05rem;
+    margin-bottom: 0.2rem;
+    line-height: 1.2;
+  }
+
+  .nancy-car-vitals {
+    font-size: 12px;
+    opacity: 0.55;
+    margin-bottom: 0.9rem;
+  }
+
+  .nancy-car-blurb {
+    font-size: 13.5px;
+    line-height: 1.6;
+    opacity: 0.85;
+    margin-bottom: 1rem;
+  }
+
+  /* Stoplight row */
+  .stoplight-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 0.9rem;
+  }
+
+  .stoplight-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    opacity: 0.9;
+  }
+
+  .stoplight-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .sl-green  { background: #4CAF7D; }
+  .sl-yellow { background: #F5C842; }
+  .sl-red    { background: #E05A4B; }
+
+  .nancy-one-thing {
+    font-size: 12.5px;
+    padding: 8px 10px;
+    background: rgba(255,255,255,0.08);
+    border-left: 3px solid rgba(255,255,255,0.3);
+    border-radius: 0 6px 6px 0;
+    line-height: 1.5;
+    opacity: 0.9;
+  }
+
+  .nancy-one-thing strong {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.5;
+    margin-bottom: 2px;
+  }
+
+  /* Dashboard category tabs */
+  .dash-tabs {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    padding-top: 1.25rem;
+  }
+
+  .dash-tab {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.14);
+    color: #fff;
+    border-radius: 9999px;
+    padding: 6px 16px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .dash-tab:hover { background: rgba(255,255,255,0.15); }
+  .dash-tab.active { background: #fff; color: var(--ink); border-color: #fff; }
+
+  /* Detail panels */
+  .dash-panels { margin-bottom: 2.5rem; }
+
+  .dash-panel {
+    display: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    animation: fadeIn 0.2s ease;
+  }
+
+  .dash-panel.visible { display: block; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .panel-header {
+    padding: 1.1rem 1.5rem;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .panel-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem;
+  }
+
+  .panel-close {
+    background: none;
+    border: 1px solid var(--border-strong);
+    border-radius: 9999px;
+    padding: 3px 12px;
+    font-size: 12px;
+    color: var(--ink3);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.15s;
+  }
+
+  .panel-close:hover { background: var(--surface2); }
+
+  .panel-body {
+    padding: 1.5rem;
+  }
+
+  .panel-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+
+  .panel-col-head {
+    font-size: 11px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ink3);
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-strong);
+  }
+
+  .panel-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    gap: 0.5rem;
+  }
+
+  .panel-row:last-child { border-bottom: none; }
+  .panel-row .pl { color: var(--ink3); font-size: 12px; }
+  .panel-row .pv { font-weight: 500; text-align: right; font-size: 13px; }
+
+  .panel-note {
+    font-size: 13px;
+    color: var(--ink2);
+    line-height: 1.6;
+    margin-bottom: 0.6rem;
+  }
+
+  .panel-flag {
+    font-size: 12.5px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    line-height: 1.5;
+    margin-top: 0.5rem;
+  }
+
+  .panel-flag.warn { background: var(--amber-soft); color: var(--amber); }
+  .panel-flag.bad  { background: var(--accent-soft); color: var(--accent); }
+  .panel-flag.good { background: var(--green-soft); color: var(--green); }
+
+  .divider-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink3);
+    font-weight: 600;
+    margin: 1rem 0 0.5rem;
+  }
+
+  @media (max-width: 768px) {
+    .nancy-cars, .panel-grid { grid-template-columns: 1fr; }
+    .dash-tabs { gap: 0.4rem; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ══════════════════════════════════════════
+       NANCY'S DASHBOARD — Plain English Summary
+       ══════════════════════════════════════════ -->
+  <div class="nancy-dashboard">
+    <div class="nancy-eyebrow">At a glance · March 2026</div>
+    <div class="nancy-headline">Nancy's RAV4 Decision Guide</div>
+    <div class="nancy-sub">Three cars. Plain English. Tap any category below for details.</div>
+
+    <div class="nancy-cars">
+
+      <!-- Car 1 -->
+      <div class="nancy-car">
+        <div class="nancy-car-label">Car #1</div>
+        <div class="nancy-car-name">2025 RAV4 XLE · AWD</div>
+        <div class="nancy-car-vitals">~27,000 mi · $31,998 · White</div>
+        <div class="nancy-car-blurb">The cleanest history of the three — one owner, no accidents, well maintained. Has a sunroof. The catch: no heated seats, and the battery was replaced three times in under a year, which is worth asking about.</div>
+        <div class="stoplight-row">
+          <div class="stoplight-item"><span class="stoplight-dot sl-red"></span> Heated seats — not included</div>
+          <div class="stoplight-item"><span class="stoplight-dot sl-yellow"></span> Worry-free — mostly yes, one question</div>
+          <div class="stoplight-item"><span class="stoplight-dot sl-yellow"></span> Value — most expensive of the three</div>
+        </div>
+        <div class="nancy-one-thing"><strong>The one thing to ask</strong>Why was the battery replaced three times before 22,000 miles?</div>
+      </div>
+
+      <!-- Car 2 -->
+      <div class="nancy-car">
+        <div class="nancy-car-label">Car #2</div>
+        <div class="nancy-car-name">2025 RAV4 XLE · FWD</div>
+        <div class="nancy-car-vitals">~20,000 mi · $30,998 · Gray</div>
+        <div class="nancy-car-blurb">The only car with heated seats — and a heated steering wheel too. Lowest mileage. But the history report confirms it spent its first year as a rental fleet car in New Jersey, driven by unknown people, with no maintenance records on file.</div>
+        <div class="stoplight-row">
+          <div class="stoplight-item"><span class="stoplight-dot sl-green"></span> Heated seats — yes, confirmed</div>
+          <div class="stoplight-item"><span class="stoplight-dot sl-red"></span> Worry-free — rental history, no service records</div>
+          <div class="stoplight-item"><span class="stoplight-dot sl-yellow"></span> Value — mid-price, feature tradeoffs</div>
+        </div>
+        <div class="nancy-one-thing"><strong>The one thing to ask</strong>Can CarMax show any maintenance records from the rental period?</div>
+      </div>
+
+      <!-- Car 3 -->
+      <div class="nancy-car">
+        <div class="nancy-car-label">Car #3</div>
+        <div class="nancy-car-name">2022 RAV4 XLE · AWD</div>
+        <div class="nancy-car-vitals">~30,000 mi · $28,998 · Red</div>
+        <div class="nancy-car-blurb">Best documented service history — the previous owner took it in like clockwork, and had a full top-to-bottom service done in 2025. Lowest price. The downsides: no heated seats, and there was a minor fender collision two months after it was first purchased in 2022.</div>
+        <div class="stoplight-row">
+          <div class="stoplight-item"><span class="stoplight-dot sl-red"></span> Heated seats — not included</div>
+          <div class="stoplight-item"><span class="stoplight-dot sl-yellow"></span> Worry-free — minor accident on record</div>
+          <div class="stoplight-item"><span class="stoplight-dot sl-green"></span> Value — lowest price, best service history</div>
+        </div>
+        <div class="nancy-one-thing"><strong>The one thing to ask</strong>What exactly was repaired after the 2022 collision, and is there documentation?</div>
+      </div>
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="dash-tabs">
+      <button class="dash-tab" onclick="togglePanel('comfort')">🔥 Comfort</button>
+      <button class="dash-tab" onclick="togglePanel('ownership')">🛡 Ownership & History</button>
+      <button class="dash-tab" onclick="togglePanel('reliability')">⚙️ Reliability</button>
+      <button class="dash-tab" onclick="togglePanel('warranty')">📋 Warranty</button>
+      <button class="dash-tab" onclick="togglePanel('value')">💰 Price & Value</button>
+      <button class="dash-tab" onclick="togglePanel('safety')">🚗 Safety Features</button>
+      <button class="dash-tab" onclick="togglePanel('questions')">❓ Questions to Ask</button>
+    </div>
+  </div>
+
+  <!-- Detail Panels -->
+  <div class="dash-panels">
+
+    <!-- Comfort Panel -->
+    <div class="dash-panel" id="panel-comfort">
+      <div class="panel-header">
+        <span class="panel-title">🔥 Comfort</span>
+        <button class="panel-close" onclick="closePanel('comfort')">Close ✕</button>
+      </div>
+      <div class="panel-body">
+        <div class="panel-grid">
+          <div>
+            <div class="panel-col-head">Car #1 · 2025 AWD</div>
+            <div class="panel-row"><span class="pl">Heated seats</span><span class="pv" style="color:var(--accent)">Not included</span></div>
+            <div class="panel-row"><span class="pl">Heated steering wheel</span><span class="pv" style="color:var(--accent)">Not included</span></div>
+            <div class="panel-row"><span class="pl">Sunroof</span><span class="pv" style="color:var(--green)">Yes ✓</span></div>
+            <div class="panel-row"><span class="pl">Air conditioning</span><span class="pv" style="color:var(--green)">Yes ✓</span></div>
+            <div class="panel-row"><span class="pl">Power driver seat</span><span class="pv" style="color:var(--green)">Yes ✓</span></div>
+            <div class="panel-row"><span class="pl">Smart key</span><span class="pv" style="color:var(--green)">Yes ✓</span></div>
+            <div class="panel-row"><span class="pl">MPG city / hwy</span><span class="pv">27 / 33</span></div>
+            <div class="panel-flag warn">No heated seats or wheel. Sunroof is a plus. To get heated seats, an aftermarket install is an option — ask CarMax if they offer it and at what cost.</div>
+          </div>
+          <div>
+            <div class="panel-col-head">Car #2 · 2025 FWD ⭐ heated</div>
+            <div class="panel-row"><span class="pl">Heated seats</span><span class="pv" style="color:var(--green)">Yes ✓ (Cold Weather Pkg)</span></div>
+            <div class="panel-row"><span class="pl">Heated steering wheel</span><span class="pv" style="color:var(--green)">Yes ✓ (Cold Weather Pkg)</span></div>
+            <div class="panel-row"><span class="pl">Sunroof</span><span class="pv" style="color:var(--accent)">Not listed</span></div>
+            <div class="panel-row"><span class="pl">Air conditioning</span><span class="pv" style="color:var(--green)">Yes ✓</span></div>
+            <div class="panel-row"><span class="pl">Power driver seat</span><span class="pv" style="color:var(--green)">Yes ✓</span></div>
+            <div class="panel-row"><span class="pl">Smart key</span><span class="pv" style="color:var(--green)">Yes ✓</span></div>
+            <div class="panel-row"><span class="pl">MPG city / hwy</span><span class="pv">27 / 35</span></div>
+            <div class="panel-flag good">Only car with both heated seats and a heated steering wheel. Cold Weather Package is confirmed installed.</div>
+          </div>
+          <div>
+            <div class="panel-col-head">Car #3 · 2022 AWD</div>
+            <div class="panel-row"><span class="pl">Heated seats</span><span class="pv" style="color:var(--accent)">Not included</span></div>
+            <div class="panel-row"><span class="pl">Heated steering wheel</span><span class="pv" style="color:var(--accent)">Not included</span></div>
+            <div class="panel-row"><span class="pl">Sunroof</span><span class="pv" style="color:var(--accent)">Not listed</span></div>
+            <div class="panel-row"><span class="pl">Air conditioning</span><span class="pv" style="color:var(--green)">Yes ✓</span></div>
+            <div class="panel-row"><span class="pl">Power driver seat</span><span class="pv" style="color:var(--green)">Yes ✓</span></div>
+            <div class="panel-row"><span class="pl">Smart key</span><span class="pv" style="color:var(--green)">Yes ✓</span></div>
+            <div class="panel-row"><span class="pl">MPG city / hwy</span><span class="pv">27 / 33</span></div>
+            <div class="panel-flag warn">No heated seats or wheel. Aftermarket installation is possible — the $2–3K price savings vs the 2025s could help offset the cost.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ownership Panel -->
+    <div class="dash-panel" id="panel-ownership">
+      <div class="panel-header">
+        <span class="panel-title">🛡 Ownership & History</span>
+        <button class="panel-close" onclick="closePanel('ownership')">Close ✕</button>
+      </div>
+      <div class="panel-body">
+        <div class="panel-grid">
+          <div>
+            <div class="panel-col-head">Car #1 · 2025 AWD</div>
+            <div class="panel-row"><span class="pl">Usage</span><span class="pv" style="color:var(--green)">Personal</span></div>
+            <div class="panel-row"><span class="pl">Owners</span><span class="pv">1 (Temple Hills, MD)</span></div>
+            <div class="panel-row"><span class="pl">Accidents</span><span class="pv" style="color:var(--green)">None reported</span></div>
+            <div class="panel-row"><span class="pl">Service records</span><span class="pv" style="color:var(--green)">9 on file</span></div>
+            <div class="panel-row"><span class="pl">Open recalls</span><span class="pv" style="color:var(--green)">None</span></div>
+            <div class="panel-row"><span class="pl">Title status</span><span class="pv">Clean — duplicate title noted (Feb 2026)</span></div>
+            <div class="panel-flag warn">Battery replaced 3 times before 22K miles (Feb, Mar, and Nov 2025). Ask CarMax what caused this before deciding.</div>
+            <div class="panel-flag warn">A duplicate title was issued Feb 2026. Usually administrative — confirm it's not a problem.</div>
+          </div>
+          <div>
+            <div class="panel-col-head">Car #2 · 2025 FWD</div>
+            <div class="panel-row"><span class="pl">Usage</span><span class="pv" style="color:var(--accent)">Rental fleet (confirmed)</span></div>
+            <div class="panel-row"><span class="pv" style="color:var(--accent); font-size:12px; padding: 4px 0; display:block">Titled as rental in Newark, NJ</span></div>
+            <div class="panel-row"><span class="pl">Owners</span><span class="pv">1 (rental company)</span></div>
+            <div class="panel-row"><span class="pl">Accidents</span><span class="pv" style="color:var(--green)">None reported</span></div>
+            <div class="panel-row"><span class="pl">Service records</span><span class="pv" style="color:var(--accent)">None reported</span></div>
+            <div class="panel-row"><span class="pl">Open recalls</span><span class="pv" style="color:var(--green)">None</span></div>
+            <div class="panel-row"><span class="pl">Title status</span><span class="pv">Clean</span></div>
+            <div class="panel-flag bad">Formally registered as a rental fleet vehicle — not a private short-term rental. Multiple unknown drivers over ~10 months. No service history on record at all.</div>
+            <div class="panel-flag warn">CarMax's 125-point inspection applies — ask to see the full inspection report. That's the main safety net here.</div>
+          </div>
+          <div>
+            <div class="panel-col-head">Car #3 · 2022 AWD</div>
+            <div class="panel-row"><span class="pl">Usage</span><span class="pv" style="color:var(--green)">Personal</span></div>
+            <div class="panel-row"><span class="pl">Owners</span><span class="pv">1 (Damascus, MD)</span></div>
+            <div class="panel-row"><span class="pl">Accidents</span><span class="pv" style="color:var(--accent)">Minor — Sep 2022</span></div>
+            <div class="panel-row"><span class="pl">Accident detail</span><span class="pv">Left-side collision, Gaithersburg MD</span></div>
+            <div class="panel-row"><span class="pl">Airbag / structural damage</span><span class="pv" style="color:var(--green)">No — minor only</span></div>
+            <div class="panel-row"><span class="pl">Service records</span><span class="pv" style="color:var(--green)">8 — thorough and regular</span></div>
+            <div class="panel-row"><span class="pl">Open recalls</span><span class="pv" style="color:var(--green)">None</span></div>
+            <div class="panel-row"><span class="pl">Title status</span><span class="pv">Clean — corrected title on file (lien)</span></div>
+            <div class="panel-flag good">Best-documented service history of the three. Consistent oil changes and multi-point inspections every 4–6K miles. Comprehensive service in Apr 2025 covered everything: engine, transmission, brakes, HVAC, fluids.</div>
+            <div class="panel-flag warn">Minor collision 2 months after first purchase (Sep 2022). No structural damage reported, but ask for repair documentation.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reliability Panel -->
+    <div class="dash-panel" id="panel-reliability">
+      <div class="panel-header">
+        <span class="panel-title">⚙️ Reliability</span>
+        <button class="panel-close" onclick="closePanel('reliability')">Close ✕</button>
+      </div>
+      <div class="panel-body">
+        <div class="panel-grid">
+          <div>
+            <div class="panel-col-head">Car #1 · 2025 AWD</div>
+            <div class="panel-note">The 2025 RAV4 is projected above-average for reliability by Consumer Reports. This specific car has had regular service and no accidents. The concern is the battery being replaced three times — that's unusual for a car this young and worth a direct explanation from CarMax.</div>
+            <div class="panel-flag warn">Battery replaced at ~6K, ~7.5K, and ~21K miles. Could be a minor electrical drain (dashcam, etc.) or something more significant. Get an answer in writing.</div>
+          </div>
+          <div>
+            <div class="panel-col-head">Car #2 · 2025 FWD</div>
+            <div class="panel-note">The 2025 RAV4 platform is solid. But this specific car has zero documented maintenance during its rental life. There's no way to know if oil changes were done on time, or what the car went through. CarMax's inspection is the only window into its current condition.</div>
+            <div class="panel-flag warn">No service records reported to AutoCheck for the entire rental period (May 2025 – Feb 2026). This doesn't mean it wasn't maintained — rental companies do maintain fleets — but there's nothing on paper.</div>
+          </div>
+          <div>
+            <div class="panel-col-head">Car #3 · 2022 AWD</div>
+            <div class="panel-note">The 2022 RAV4 has some documented reliability complaints in Consumer Reports data (transmission, suspension), but this specific car has been meticulously maintained. The April 2025 service at ~25K miles covered brakes, transmission, driveline, HVAC, engine — essentially a full checkup. That's reassuring.</div>
+            <div class="panel-flag good">Best-maintained car of the three based on documented records. The previous owner clearly took care of it.</div>
+            <div class="panel-flag warn">2022 model year had some reported issues in CR data. The minor 2022 collision is also on record — though no structural damage was noted.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Warranty Panel -->
+    <div class="dash-panel" id="panel-warranty">
+      <div class="panel-header">
+        <span class="panel-title">📋 Warranty</span>
+        <button class="panel-close" onclick="closePanel('warranty')">Close ✕</button>
+      </div>
+      <div class="panel-body">
+        <div class="panel-grid">
+          <div>
+            <div class="panel-col-head">Car #1 · 2025 AWD</div>
+            <div class="panel-row"><span class="pl">Basic warranty</span><span class="pv">3yr / 36K mi</span></div>
+            <div class="panel-row"><span class="pl">In service</span><span class="pv">Nov 2024</span></div>
+            <div class="panel-row"><span class="pl">Basic expires approx.</span><span class="pv" style="color:var(--green)">Nov 2027 or 36K mi</span></div>
+            <div class="panel-row"><span class="pl">Powertrain</span><span class="pv" style="color:var(--green)">Active — 5yr/60K mi</span></div>
+            <div class="panel-row"><span class="pl">Rust / corrosion</span><span class="pv" style="color:var(--green)">5yr / unlimited mi</span></div>
+            <div class="panel-row"><span class="pl">CarMax MaxCare</span><span class="pv">Available</span></div>
+            <div class="panel-flag good">Good warranty runway. Basic coverage through roughly Nov 2027. Well within powertrain window too.</div>
+          </div>
+          <div>
+            <div class="panel-col-head">Car #2 · 2025 FWD</div>
+            <div class="panel-row"><span class="pl">Basic warranty</span><span class="pv">3yr / 36K mi</span></div>
+            <div class="panel-row"><span class="pl">In service</span><span class="pv">Apr 2025</span></div>
+            <div class="panel-row"><span class="pl">Basic expires approx.</span><span class="pv" style="color:var(--green)">Apr 2028 or 36K mi</span></div>
+            <div class="panel-row"><span class="pl">Powertrain</span><span class="pv" style="color:var(--green)">Active — 5yr/60K mi</span></div>
+            <div class="panel-row"><span class="pl">Rust / corrosion</span><span class="pv" style="color:var(--green)">5yr / unlimited mi</span></div>
+            <div class="panel-row"><span class="pl">CarMax MaxCare</span><span class="pv">Available</span></div>
+            <div class="panel-flag good">Most warranty time remaining of the three — basic through Apr 2028.</div>
+            <div class="panel-flag warn">Confirm with CarMax: does Toyota's warranty transfer from a rental fleet title? Some manufacturers restrict this. Get it in writing.</div>
+          </div>
+          <div>
+            <div class="panel-col-head">Car #3 · 2022 AWD</div>
+            <div class="panel-row"><span class="pl">Basic warranty</span><span class="pv">3yr / 36K mi</span></div>
+            <div class="panel-row"><span class="pl">In service</span><span class="pv">Jul 2022</span></div>
+            <div class="panel-row"><span class="pl">Basic expires approx.</span><span class="pv" style="color:var(--accent)">Jul 2025 — likely expired</span></div>
+            <div class="panel-row"><span class="pl">Powertrain</span><span class="pv" style="color:var(--green)">Active — to Jul 2027 or 60K mi</span></div>
+            <div class="panel-row"><span class="pl">Rust / corrosion</span><span class="pv" style="color:var(--green)">5yr / unlimited mi</span></div>
+            <div class="panel-row"><span class="pl">CarMax MaxCare</span><span class="pv" style="color:var(--amber)">Worth pricing — recommended</span></div>
+            <div class="panel-flag warn">Basic warranty likely expired. Powertrain coverage still active to ~2027 or 60K miles. The $2–3K savings vs the 2025 cars could help pay for a CarMax MaxCare plan to fill the gap.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Value Panel -->
+    <div class="dash-panel" id="panel-value">
+      <div class="panel-header">
+        <span class="panel-title">💰 Price & Value</span>
+        <button class="panel-close" onclick="closePanel('value')">Close ✕</button>
+      </div>
+      <div class="panel-body">
+        <div class="panel-grid">
+          <div>
+            <div class="panel-col-head">Car #1 · 2025 AWD · $31,998</div>
+            <div class="panel-row"><span class="pl">Listed price</span><span class="pv">$31,998</span></div>
+            <div class="panel-row"><span class="pl">Mileage</span><span class="pv">~27,000</span></div>
+            <div class="panel-row"><span class="pl">Drive type</span><span class="pv">AWD</span></div>
+            <div class="panel-row"><span class="pl">Sunroof</span><span class="pv" style="color:var(--green)">Yes</span></div>
+            <div class="panel-row"><span class="pl">Heated seats</span><span class="pv" style="color:var(--accent)">No</span></div>
+            <div class="panel-flag warn">Most expensive of the three, and missing Nancy's top comfort feature. AWD and a sunroof add value, but if heated seats are the priority, this car charges a premium for features that aren't on her list.</div>
+          </div>
+          <div>
+            <div class="panel-col-head">Car #2 · 2025 FWD · $30,998</div>
+            <div class="panel-row"><span class="pl">Listed price</span><span class="pv">$30,998</span></div>
+            <div class="panel-row"><span class="pl">Mileage</span><span class="pv">~20,000 (lowest)</span></div>
+            <div class="panel-row"><span class="pl">Drive type</span><span class="pv">FWD</span></div>
+            <div class="panel-row"><span class="pl">Sunroof</span><span class="pv" style="color:var(--accent)">No</span></div>
+            <div class="panel-row"><span class="pl">Heated seats</span><span class="pv" style="color:var(--green)">Yes ✓</span></div>
+            <div class="panel-flag warn">Middle price with the feature Nancy wants most. The rental history is the value wildcard — if the car is in good shape after CarMax's inspection, it's reasonable. If maintenance gaps surface, it's overpriced for the uncertainty.</div>
+          </div>
+          <div>
+            <div class="panel-col-head">Car #3 · 2022 AWD · $28,998</div>
+            <div class="panel-row"><span class="pl">Listed price</span><span class="pv">$28,998</span></div>
+            <div class="panel-row"><span class="pl">Savings vs Car #1</span><span class="pv" style="color:var(--green)">~$3,000 less</span></div>
+            <div class="panel-row"><span class="pl">Mileage</span><span class="pv">~30,000</span></div>
+            <div class="panel-row"><span class="pl">Drive type</span><span class="pv">AWD</span></div>
+            <div class="panel-row"><span class="pl">Heated seats</span><span class="pv" style="color:var(--accent)">No</span></div>
+            <div class="panel-flag good">Best price of the three, and the service history is genuinely reassuring. The savings could cover a CarMax MaxCare warranty plan and still come out ahead financially.</div>
+            <div class="panel-flag warn">The expired basic warranty and minor accident on record are the trade-offs for the lower price.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Safety Panel -->
+    <div class="dash-panel" id="panel-safety">
+      <div class="panel-header">
+        <span class="panel-title">🚗 Safety Features</span>
+        <button class="panel-close" onclick="closePanel('safety')">Close ✕</button>
+      </div>
+      <div class="panel-body">
+        <div class="panel-note" style="margin-bottom:1rem; padding: 10px 14px; background: var(--green-soft); color: var(--green); border-radius: 6px; font-size:13.5px;">All three cars pass CarMax's 125-point inspection and have no open recalls confirmed by AutoCheck as of March 19, 2026.</div>
+        <div class="panel-grid">
+          <div>
+            <div class="panel-col-head">Car #1 · 2025 AWD</div>
+            <div class="panel-row"><span class="pl">Safety suite</span><span class="pv">Toyota Safety Sense 2.5+</span></div>
+            <div class="panel-row"><span class="pl">Pre-collision / pedestrian detect</span><span class="pv" style="color:var(--green)">✓</span></div>
+            <div class="panel-row"><span class="pl">Lane departure + steering assist</span><span class="pv" style="color:var(--green)">✓</span></div>
+            <div class="panel-row"><span class="pl">Adaptive cruise control</span><span class="pv" style="color:var(--green)">✓</span></div>
+            <div class="panel-row"><span class="pl">Blind spot monitor</span><span class="pv" style="color:var(--green)">✓</span></div>
+            <div class="panel-row"><span class="pl">Rear cross-traffic alert</span><span class="pv" style="color:var(--green)">✓</span></div>
+            <div class="panel-row"><span class="pl">Rear view camera</span><span class="pv" style="color:var(--green)">✓</span></div>
+            <div class="panel-row"><span class="pl">AWD</span><span class="pv" style="color:var(--green)">✓</span></div>
+            <div class="panel-row"><span class="pl">Open recalls</span><span class="pv" style="color:var(--green)">None (AutoCheck)</span></div>
+          </div>
+          <div>
+            <div class="panel-col-head">Car #2 · 2025 FWD</div>
+            <div class="panel-row"><span class="pl">Safety suite</span><span class="pv">Toyota Safety Sense 2.5+</span></div>
+            <div class="panel-row"><span class="pl">Pre-collision / pedestrian detect</span><span class="pv" style="color:var(--green)">✓</span></div>
+            <div class="panel-row"><span class="pl">Lane departure + steering assist</span><span class="pv" style="color:var(--green)">✓</span></div>
+            <div class="panel-row"><span class="pl">Adaptive cruise control</span><span class="pv" style="color:var(--green)">✓</span></div>
+            <div class="panel-row"><span class="pl">Blind spot monitor</span><span class="pv" style="color:var(--green)">✓</span></div>
+            <div class="panel-row"><span class="pl">Rear cross-traffic alert</span><span class="pv" style="color:var(--green)">✓</span></div>
+            <div class="panel-row"><span class="pl">Rear view camera</span><span class="pv" style="color:var(--green)">✓</span></div>
+            <div class="panel-row"><span class="pl">AWD</span><span class="pv" style="color:var(--accent)">No — FWD only</span></div>
+            <div class="panel-row"><span class="pl">Open recalls</span><span class="pv" style="color:var(--green)">None (AutoCheck)</span></div>
+          </div>
+          <div>
+            <div class="panel-col-head">Car #3 · 2022 AWD</div>
+            <div class="panel-row"><span class="pl">Safety suite</span><span class="pv">Toyota Safety Sense 2.0</span></div>
+            <div class="panel-row"><span class="pl">Pre-collision / pedestrian detect</span><span class="pv" style="color:var(--green)">✓</span></div>
+            <div class="panel-row"><span class="pl">Lane departure</span><span class="pv" style="color:var(--green)">✓</span></div>
+            <div class="panel-row"><span class="pl">Adaptive cruise control</span><span class="pv" style="color:var(--green)">✓</span></div>
+            <div class="panel-row"><span class="pl">Blind spot monitor</span><span class="pv" style="color:var(--green)">✓</span></div>
+            <div class="panel-row"><span class="pl">Rear cross-traffic alert</span><span class="pv" style="color:var(--green)">✓</span></div>
+            <div class="panel-row"><span class="pl">Rear view camera</span><span class="pv" style="color:var(--green)">✓</span></div>
+            <div class="panel-row"><span class="pl">AWD</span><span class="pv" style="color:var(--green)">✓</span></div>
+            <div class="panel-row"><span class="pl">Open recalls</span><span class="pv" style="color:var(--green)">None (AutoCheck)</span></div>
+            <div class="panel-flag warn">Safety Sense 2.0 vs 2.5+ — both are comprehensive suites. The 2025 version adds pedestrian detection improvements and steering assist on lane departure. For daily commuting, both are solid.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Questions Panel -->
+    <div class="dash-panel" id="panel-questions">
+      <div class="panel-header">
+        <span class="panel-title">❓ Questions to Ask CarMax</span>
+        <button class="panel-close" onclick="closePanel('questions')">Close ✕</button>
+      </div>
+      <div class="panel-body">
+        <div class="panel-grid">
+          <div>
+            <div class="panel-col-head">Car #1 · 2025 AWD</div>
+            <div class="panel-flag warn" style="margin-bottom:0.6rem">The battery was replaced three separate times before 22,000 miles. What was the cause, and has it been resolved?</div>
+            <div class="panel-flag warn" style="margin-bottom:0.6rem">A duplicate title was issued in Feb 2026. What was the reason?</div>
+            <div class="panel-flag warn">What is the exact remaining warranty balance — can you confirm via VIN?</div>
+          </div>
+          <div>
+            <div class="panel-col-head">Car #2 · 2025 FWD</div>
+            <div class="panel-flag bad" style="margin-bottom:0.6rem">AutoCheck shows zero service records during the rental period. Do you have any maintenance documentation from the rental company?</div>
+            <div class="panel-flag warn" style="margin-bottom:0.6rem">Does Toyota's manufacturer warranty transfer when the vehicle was previously titled as a rental fleet vehicle?</div>
+            <div class="panel-flag warn">Can I see the full CarMax 125-point inspection report for this vehicle?</div>
+          </div>
+          <div>
+            <div class="panel-col-head">Car #3 · 2022 AWD</div>
+            <div class="panel-flag warn" style="margin-bottom:0.6rem">The AutoCheck report shows a minor left-side collision in September 2022. What repairs were made, where, and is there documentation?</div>
+            <div class="panel-flag warn" style="margin-bottom:0.6rem">The basic Toyota warranty has likely expired. What does CarMax MaxCare cost for this vehicle?</div>
+            <div class="panel-flag warn">The corrected title from April 2023 — was that a routine lien correction?</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end dash-panels -->
+
+  <script>
+    function togglePanel(id) {
+      const panel = document.getElementById('panel-' + id);
+      const tab = event.currentTarget;
+      const allPanels = document.querySelectorAll('.dash-panel');
+      const allTabs = document.querySelectorAll('.dash-tab');
+
+      if (panel.classList.contains('visible')) {
+        panel.classList.remove('visible');
+        tab.classList.remove('active');
+        return;
+      }
+
+      allPanels.forEach(p => p.classList.remove('visible'));
+      allTabs.forEach(t => t.classList.remove('active'));
+
+      panel.classList.add('visible');
+      tab.classList.add('active');
+      panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function closePanel(id) {
+      document.getElementById('panel-' + id).classList.remove('visible');
+      document.querySelectorAll('.dash-tab').forEach(t => t.classList.remove('active'));
+    }
+  </script>
+
+  <header>
+    <div class="header-eyebrow">Vehicle Comparison · Maryland · March 19, 2026</div>
+    <h1>Nancy's <em>RAV4</em> Shortlist</h1>
+    <div class="header-meta">Three 2022–2025 Toyota RAV4 XLE units from CarMax · Includes Experian AutoCheck vehicle history data · Prices exclude tax, title, tags, and $199 dealer processing charge</div>
+  </header>
+
+  <div class="intro-blurb">
+    This comparison is organized around Nancy's stated priorities: <strong>safety, reliability, heated seats, and a worry-free ownership experience</strong> for a regular Maryland commute (3–4 days/week) plus weekend errands. Android Auto is required. A sunroof is a nice-to-have. AWD is an advantage but not a dealbreaker — the priority is comfortable, dependable point-A-to-point-B transportation. This document presents pros, cons, and factual history so Nancy can make her own decision. <strong>AutoCheck vehicle history reports (Experian) have now been incorporated</strong> and reveal several notable details not visible in the original listings.
+  </div>
+
+  <!-- AutoCheck Summaries -->
+  <div class="section-title"><span class="dot"></span> AutoCheck Vehicle History — Summary</div>
+  <div class="autocheck-grid">
+
+    <!-- Car 1 -->
+    <div class="ac-card">
+      <div class="ac-header">
+        <div class="ac-car-num">Car #1 · 2025 AWD · $31,998</div>
+        <div class="ac-title">2025 Toyota RAV4 XLE</div>
+        <div class="ac-vin">VIN: 2T3P1RFV2SW500825</div>
+      </div>
+      <div class="ac-body">
+        <div class="ac-row"><span class="ac-label">State title</span><span class="ac-value"><span class="pill clean">Clean</span></span></div>
+        <div class="ac-row"><span class="ac-label">Accidents / damage</span><span class="ac-value"><span class="pill clean">None reported</span></span></div>
+        <div class="ac-row"><span class="ac-label">Open recalls</span><span class="ac-value"><span class="pill clean">None open</span></span></div>
+        <div class="ac-row"><span class="ac-label">Vehicle usage</span><span class="ac-value">Personal</span></div>
+        <div class="ac-row"><span class="ac-label">Owners</span><span class="ac-value">1 (AutoCheck verified)</span></div>
+        <div class="ac-row"><span class="ac-label">In service</span><span class="ac-value">Nov 18, 2024</span></div>
+        <div class="ac-row"><span class="ac-label">Titled in</span><span class="ac-value">Temple Hills, MD (Dec 2024)</span></div>
+        <div class="ac-row"><span class="ac-label">Service records</span><span class="ac-value">9 reported</span></div>
+        <div class="ac-row"><span class="ac-label">Last reported odometer</span><span class="ac-value">22,044 (Nov 22, 2025)</span></div>
+        <div class="ac-row"><span class="ac-label">Current listing miles</span><span class="ac-value">~27,000</span></div>
+        <div class="ac-row"><span class="ac-label">Additional history</span><span class="ac-value"><span class="pill warn">Lien + Duplicate Title</span></span></div>
+        <div class="ac-row"><span class="ac-label">Buyback eligible</span><span class="ac-value"><span class="pill clean">Yes</span></span></div>
+        <div class="ac-flag warn">⚑ Battery replaced twice before 8K miles (Feb & Mar 2025). Unusual — worth asking CarMax about.</div>
+        <div class="ac-flag warn">⚑ Duplicate title issued Feb 2026. Generally administrative, but confirm with CarMax.</div>
+        <div class="ac-flag warn">⚑ ~5,000 unreported miles between last AutoCheck entry (Nov 2025) and current listing.</div>
+      </div>
+    </div>
+
+    <!-- Car 2 -->
+    <div class="ac-card">
+      <div class="ac-header">
+        <div class="ac-car-num">Car #2 · 2025 FWD · $30,998</div>
+        <div class="ac-title">2025 Toyota RAV4 XLE</div>
+        <div class="ac-vin">VIN: 2T3W1RFV6SC329896</div>
+      </div>
+      <div class="ac-body">
+        <div class="ac-row"><span class="ac-label">State title</span><span class="ac-value"><span class="pill clean">Clean</span></span></div>
+        <div class="ac-row"><span class="ac-label">Accidents / damage</span><span class="ac-value"><span class="pill clean">None reported</span></span></div>
+        <div class="ac-row"><span class="ac-label">Open recalls</span><span class="ac-value"><span class="pill clean">None open</span></span></div>
+        <div class="ac-row"><span class="ac-label">Vehicle usage</span><span class="ac-value"><span class="pill bad">Rental (confirmed)</span></span></div>
+        <div class="ac-row"><span class="ac-label">Owners</span><span class="ac-value">1 (rental company)</span></div>
+        <div class="ac-row"><span class="ac-label">In service</span><span class="ac-value">Apr 21, 2025</span></div>
+        <div class="ac-row"><span class="ac-label">Titled in</span><span class="ac-value">Newark, NJ (rental fleet)</span></div>
+        <div class="ac-row"><span class="ac-label">Service records</span><span class="ac-value"><span class="pill warn">None reported</span></span></div>
+        <div class="ac-row"><span class="ac-label">Last reported odometer</span><span class="ac-value">15,821 (Feb 17, 2026)</span></div>
+        <div class="ac-row"><span class="ac-label">Current listing miles</span><span class="ac-value">~20,000</span></div>
+        <div class="ac-row"><span class="ac-label">Additional history</span><span class="ac-value"><span class="pill warn">Lien reported</span></span></div>
+        <div class="ac-row"><span class="ac-label">Buyback eligible</span><span class="ac-value"><span class="pill clean">Yes</span></span></div>
+        <div class="ac-flag bad">✗ Formally titled and registered as a rental fleet vehicle (Newark, NJ). Not a private-use short-term rental — a true fleet car. Multiple unknown drivers.</div>
+        <div class="ac-flag warn">⚑ Zero service records reported to AutoCheck. No maintenance history visible.</div>
+        <div class="ac-flag warn">⚑ ~4,000–5,000 miles added between last AutoCheck entry and current listing mileage.</div>
+      </div>
+    </div>
+
+    <!-- Car 3 -->
+    <div class="ac-card">
+      <div class="ac-header">
+        <div class="ac-car-num">Car #3 · 2022 AWD · $28,998</div>
+        <div class="ac-title">2022 Toyota RAV4 XLE</div>
+        <div class="ac-vin">VIN: 2T3P1RFV2NW294524</div>
+      </div>
+      <div class="ac-body">
+        <div class="ac-row"><span class="ac-label">State title</span><span class="ac-value"><span class="pill clean">Clean</span></span></div>
+        <div class="ac-row"><span class="ac-label">Accidents / damage</span><span class="ac-value"><span class="pill bad">Minor — reported</span></span></div>
+        <div class="ac-row"><span class="ac-label">Open recalls</span><span class="ac-value"><span class="pill clean">None open</span></span></div>
+        <div class="ac-row"><span class="ac-label">Vehicle usage</span><span class="ac-value">Personal</span></div>
+        <div class="ac-row"><span class="ac-label">Owners</span><span class="ac-value">1 (AutoCheck verified)</span></div>
+        <div class="ac-row"><span class="ac-label">In service</span><span class="ac-value">Jul 25, 2022</span></div>
+        <div class="ac-row"><span class="ac-label">Titled in</span><span class="ac-value">Damascus, MD (Sep 2022)</span></div>
+        <div class="ac-row"><span class="ac-label">Service records</span><span class="ac-value"><span class="pill clean">8 — well documented</span></span></div>
+        <div class="ac-row"><span class="ac-label">Last reported odometer</span><span class="ac-value">24,986 (Apr 16, 2025)</span></div>
+        <div class="ac-row"><span class="ac-label">Current listing miles</span><span class="ac-value">~30,000</span></div>
+        <div class="ac-row"><span class="ac-label">Additional history</span><span class="ac-value"><span class="pill warn">Lien + Corrected Title</span></span></div>
+        <div class="ac-row"><span class="ac-label">Buyback eligible</span><span class="ac-value"><span class="pill clean">Yes</span></span></div>
+        <div class="ac-flag bad">✗ Minor collision reported Sep 19, 2022 — left side damage, Gaithersburg MD. Just ~2 months after purchase. Reported as minor; no airbag deployment or structural damage indicated.</div>
+        <div class="ac-flag warn">⚑ Corrected title on record — typically administrative (lien correction), but worth confirming.</div>
+        <div class="ac-flag warn">⚑ ~5,000 unreported miles between last AutoCheck entry (Apr 2025) and current listing.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Service Timelines -->
+  <div class="section-title"><span class="dot"></span> Service & Event Timeline (Chronological)</div>
+  <div class="timelines-grid">
+
+    <!-- Car 1 Timeline -->
+    <div class="timeline-card">
+      <div class="timeline-header">
+        <div class="th-num">Car #1 · 2025 AWD · 9 service records</div>
+        <div class="th-title">2025 RAV4 XLE — VIN ending SW500825</div>
+      </div>
+      <div class="timeline-body">
+        <div class="t-event"><span class="t-date">Nov 18, 2024</span><span class="t-detail"><strong>Manufactured &amp; shipped</strong>Virginia dealer prep</span></div>
+        <div class="t-event"><span class="t-date">Nov 20, 2024</span><span class="t-detail"><strong>Listed for sale</strong>Online dealer listing</span></div>
+        <div class="t-event"><span class="t-date">Dec 4, 2024</span><span class="t-detail"><strong>Emissions &amp; safety inspection passed</strong>Vienna, VA — 1 mile</span></div>
+        <div class="t-event"><span class="t-date">Dec 10, 2024</span><span class="t-detail"><strong>Vehicle interior serviced</strong>6 miles</span></div>
+        <div class="t-event"><span class="t-date">Dec 31, 2024</span><span class="t-detail"><strong>Titled — Owner 1</strong>Temple Hills, MD (lien reported)</span></div>
+        <div class="t-event"><span class="t-date">Jan 17, 2025</span><span class="t-detail"><strong>Safety inspection + multi-point inspection</strong>8 miles</span></div>
+        <div class="t-event t-flag"><span class="t-date">Feb 13, 2025</span><span class="t-detail"><strong>⚑ Battery replaced</strong>5,969 miles — plus oil change, tire service, recommended maintenance</span></div>
+        <div class="t-event t-flag"><span class="t-date">Mar 8, 2025</span><span class="t-detail"><strong>⚑ Battery replaced again</strong>7,457 miles — second battery in ~1,500 miles</span></div>
+        <div class="t-event"><span class="t-date">May 7, 2025</span><span class="t-detail"><strong>Multi-point inspection</strong>11,085 miles — oil, tires, maintenance</span></div>
+        <div class="t-event"><span class="t-date">Aug 12, 2025</span><span class="t-detail"><strong>Multi-point inspection</strong>16,333 miles — Alexandria, VA. Fluids, tires</span></div>
+        <div class="t-event"><span class="t-date">Nov 15, 2025</span><span class="t-detail"><strong>Service + battery (3rd)</strong>21,426 miles — engine service, oil, tires, fluids</span></div>
+        <div class="t-event"><span class="t-date">Nov 22, 2025</span><span class="t-detail"><strong>Vehicle serviced</strong>22,044 miles — last reported entry</span></div>
+        <div class="t-event t-flag"><span class="t-date">Feb 13, 2026</span><span class="t-detail"><strong>⚑ Duplicate title issued</strong>Temple Hills, MD — reason unknown</span></div>
+      </div>
+    </div>
+
+    <!-- Car 2 Timeline -->
+    <div class="timeline-card">
+      <div class="timeline-header">
+        <div class="th-num">Car #2 · 2025 FWD · 0 service records</div>
+        <div class="th-title">2025 RAV4 XLE — VIN ending SC329896</div>
+      </div>
+      <div class="timeline-body">
+        <div class="t-event"><span class="t-date">Apr 21, 2025</span><span class="t-detail"><strong>Manufactured &amp; shipped</strong>Florida — prepared Apr 2025</span></div>
+        <div class="t-event t-flag"><span class="t-date">May 7, 2025</span><span class="t-detail"><strong>⚑ Titled as rental fleet vehicle</strong>Newark, NJ — formally registered in rental fleet</span></div>
+        <div class="t-event t-flag"><span class="t-date">Jun 3, 2025</span><span class="t-detail"><strong>⚑ Registration renewed — rental fleet</strong>Newark, NJ</span></div>
+        <div class="t-event"><span class="t-date">Feb 17, 2026</span><span class="t-detail"><strong>Title transferred</strong>Lancaster, PA — 15,821 miles. Likely sold out of rental fleet.</span></div>
+        <div class="t-event t-flag"><span class="t-date">(none)</span><span class="t-detail"><strong>⚑ No service records reported</strong>No maintenance history visible in AutoCheck for the entire rental period</span></div>
+      </div>
+    </div>
+
+    <!-- Car 3 Timeline -->
+    <div class="timeline-card">
+      <div class="timeline-header">
+        <div class="th-num">Car #3 · 2022 AWD · 8 service records</div>
+        <div class="th-title">2022 RAV4 XLE — VIN ending NW294524</div>
+      </div>
+      <div class="timeline-body">
+        <div class="t-event"><span class="t-date">Jul 25, 2022</span><span class="t-detail"><strong>Manufactured &amp; shipped</strong>Canada — prep Jul 2022</span></div>
+        <div class="t-event"><span class="t-date">Aug 10, 2022</span><span class="t-detail"><strong>Vehicle serviced</strong>4 miles</span></div>
+        <div class="t-event"><span class="t-date">Aug 24, 2022</span><span class="t-detail"><strong>Interior, accessories, tires serviced</strong>899 miles</span></div>
+        <div class="t-event"><span class="t-date">Sep 13, 2022</span><span class="t-detail"><strong>Titled — Owner 1</strong>Damascus, MD (lien reported)</span></div>
+        <div class="t-event t-accident"><span class="t-date">Sep 19, 2022</span><span class="t-detail"><strong>✗ Minor collision reported</strong>Gaithersburg, MD — left side damage. No airbag deployment, no structural damage reported.</span></div>
+        <div class="t-event"><span class="t-date">Jan 4, 2023</span><span class="t-detail"><strong>Multi-point inspection</strong>4,926 miles — oil, tires, maintenance</span></div>
+        <div class="t-event"><span class="t-date">Jan 20, 2023</span><span class="t-detail"><strong>Multi-point inspection</strong>5,800 miles — tires</span></div>
+        <div class="t-event"><span class="t-date">Apr 18, 2023</span><span class="t-detail"><strong>Corrected title</strong>Damascus, MD (lien corrected)</span></div>
+        <div class="t-event"><span class="t-date">Jun 30, 2023</span><span class="t-detail"><strong>Multi-point inspection</strong>10,009 miles — oil, tires, maintenance</span></div>
+        <div class="t-event"><span class="t-date">Jan 10, 2024</span><span class="t-detail"><strong>Multi-point inspection</strong>14,941 miles — oil, tires, maintenance</span></div>
+        <div class="t-event"><span class="t-date">Jul 8, 2024</span><span class="t-detail"><strong>Multi-point inspection</strong>20,255 miles — oil, tires, maintenance</span></div>
+        <div class="t-event"><span class="t-date">Apr 16, 2025</span><span class="t-detail"><strong>Comprehensive service</strong>24,986 miles — HVAC, air filter, battery, engine, wipers, transmission, brakes, driveline, tires, oil, fluids. Last reported entry.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Priority Scorecard -->
+  <div class="section-title"><span class="dot"></span> Priority Scorecard</div>
+  <table class="priority-table">
+    <thead>
+      <tr>
+        <th>Nancy's Priority</th>
+        <th>Car #1 · 2025 AWD · $31,998</th>
+        <th>Car #2 · 2025 FWD · $30,998</th>
+        <th>Car #3 · 2022 AWD · $28,998</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>🔥 Heated seats</td>
+        <td><span class="badge bad">Not listed</span><div class="cell-note">Not present in listing or AutoCheck record. Standard XLE gas trim does not include them.</div></td>
+        <td><span class="badge good">Yes — confirmed</span><div class="cell-note">Front Seat Heaters + Heated Steering Wheel via Cold Weather Package. Only car of the three with this feature.</div></td>
+        <td><span class="badge bad">Not listed</span><div class="cell-note">Not present in listing. 2022 XLE required an optional Weather Package.</div></td>
+      </tr>
+      <tr>
+        <td>🛡 Reliability</td>
+        <td><span class="badge good">Above average (projected)</span><div class="cell-note">2025 RAV4 above average per Consumer Reports projection. Clean personal use. However, battery replaced 3 times in under 1 year — a pattern worth noting.</div></td>
+        <td><span class="badge warn">Unknown</span><div class="cell-note">2025 platform reliability is strong, but zero service records reported during rental period makes actual maintenance history opaque.</div></td>
+        <td><span class="badge warn">Mixed signals</span><div class="cell-note">Excellent documented service record — consistent, regular maintenance every 4–6K miles. Minor collision on record from 2022. Some 2022 CR data shows transmission issues. Comprehensive April 2025 service is a positive sign.</div></td>
+      </tr>
+      <tr>
+        <td>🔒 Ownership / history</td>
+        <td><span class="badge good">Personal — clean</span><div class="cell-note">Single personal owner since Dec 2024. No accidents. Duplicate title (Feb 2026) is noted — confirm with CarMax.</div></td>
+        <td><span class="badge bad">Confirmed rental fleet</span><div class="cell-note">AutoCheck confirms: formally titled as a rental fleet vehicle (Newark, NJ). Multiple unknown drivers. No service records in system.</div></td>
+        <td><span class="badge warn">Personal — minor accident</span><div class="cell-note">Single personal owner. Minor left-side collision reported Sep 2022 (2 months post-purchase). Well-documented service since.</div></td>
+      </tr>
+      <tr>
+        <td>📍 Mileage (verified)</td>
+        <td><span class="badge neutral">~27,000 listed</span><div class="cell-note">Last AutoCheck entry: 22,044 (Nov 2025). ~5K additional miles since — consistent with normal use.</div></td>
+        <td><span class="badge good">~20,000 listed</span><div class="cell-note">Last AutoCheck entry: 15,821 (Feb 2026). ~4–5K additional miles since. Listing mileage plausible.</div></td>
+        <td><span class="badge neutral">~30,000 listed</span><div class="cell-note">Last AutoCheck entry: 24,986 (Apr 2025). ~5K additional miles since — consistent with ~9K/year pace.</div></td>
+      </tr>
+      <tr>
+        <td>📅 Model year</td>
+        <td><span class="badge good">2025</span></td>
+        <td><span class="badge good">2025</span></td>
+        <td><span class="badge neutral">2022</span><div class="cell-note">Meets the stated cutoff. Oldest of the three.</div></td>
+      </tr>
+      <tr>
+        <td>📱 Android Auto</td>
+        <td><span class="badge good">Yes</span></td>
+        <td><span class="badge good">Yes</span></td>
+        <td><span class="badge good">Yes</span></td>
+      </tr>
+      <tr>
+        <td>☀️ Sunroof (nice-to-have)</td>
+        <td><span class="badge good">Yes (installed upgrade)</span></td>
+        <td><span class="badge bad">Not listed</span></td>
+        <td><span class="badge bad">Not listed</span></td>
+      </tr>
+      <tr>
+        <td>🚗 AWD (advantage, not required)</td>
+        <td><span class="badge good">Yes</span></td>
+        <td><span class="badge neutral">FWD only</span></td>
+        <td><span class="badge good">Yes</span></td>
+      </tr>
+      <tr>
+        <td>🧰 Safety suite</td>
+        <td><span class="badge good">Toyota Safety Sense 2.5+</span></td>
+        <td><span class="badge good">Toyota Safety Sense 2.5+</span></td>
+        <td><span class="badge neutral">Toyota Safety Sense 2.0</span><div class="cell-note">Solid — one generation behind 2025 models.</div></td>
+      </tr>
+      <tr>
+        <td>⚠️ Open recalls</td>
+        <td><span class="badge good">None open (AutoCheck confirmed)</span></td>
+        <td><span class="badge good">None open (AutoCheck confirmed)</span></td>
+        <td><span class="badge good">None open (AutoCheck confirmed)</span></td>
+      </tr>
+      <tr>
+        <td>💰 Price</td>
+        <td><span class="badge warn">$31,998</span><div class="cell-note">Most expensive.</div></td>
+        <td><span class="badge neutral">$30,998</span></td>
+        <td><span class="badge good">$28,998</span><div class="cell-note">~$2,000–$3,000 less than the 2025 options.</div></td>
+      </tr>
+      <tr>
+        <td>⛽ MPG</td>
+        <td><span class="badge neutral">27 city / 33 hwy</span></td>
+        <td><span class="badge good">27 city / 35 hwy</span></td>
+        <td><span class="badge neutral">27 city / 33 hwy</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Pros / Cons Cards -->
+  <div class="section-title"><span class="dot"></span> Pros & Cons for Nancy's Use Case</div>
+  <div class="cards-grid">
+
+    <div class="car-card">
+      <div class="card-header">
+        <div class="card-car-num">Car #1</div>
+        <div class="card-title">2025 Toyota RAV4 XLE · AWD</div>
+        <div class="card-vitals">~27K mi · $31,998 · White/Gray · Temple Hills MD owner</div>
+      </div>
+      <div class="card-body">
+        <div class="pc-section-label pros">Pros</div>
+        <div class="pc-item"><span class="pc-icon pro">✓</span>Clean personal-use history — single owner, no accidents, no damage</div>
+        <div class="pc-item"><span class="pc-icon pro">✓</span>AWD for added traction on wet or wintery Maryland roads</div>
+        <div class="pc-item"><span class="pc-icon pro">✓</span>Sunroof installed — Nancy's optional preference met</div>
+        <div class="pc-item"><span class="pc-icon pro">✓</span>Toyota Safety Sense 2.5+ — most current suite</div>
+        <div class="pc-item"><span class="pc-icon pro">✓</span>9 service records with consistent upkeep</div>
+        <div class="pc-item"><span class="pc-icon pro">✓</span>No open recalls (AutoCheck confirmed)</div>
+        <div class="pc-item"><span class="pc-icon pro">✓</span>Manufacturer warranty balance may still apply</div>
+
+        <div class="pc-section-label cons">Cons</div>
+        <div class="pc-item"><span class="pc-icon con">✗</span>No heated seats — Nancy's stated top comfort priority is unmet</div>
+        <div class="pc-item"><span class="pc-icon con">✗</span>Highest price at $31,998</div>
+        <div class="pc-item"><span class="pc-icon con">✗</span>No heated steering wheel</div>
+
+        <div class="pc-section-label flags">Things to verify</div>
+        <div class="pc-item"><span class="pc-icon flag">!</span>Battery replaced 3 times in under 1 year (Feb 2025, Mar 2025, Nov 2025 at 5.9K, 7.4K, and 21.4K miles). Ask CarMax what caused this — could be a parasitic drain, infotainment issue, or prior electrical fault. Worth understanding before purchase.</div>
+        <div class="pc-item"><span class="pc-icon flag">!</span>Duplicate title issued Feb 2026 — ask CarMax for the reason</div>
+        <div class="pc-item"><span class="pc-icon flag">!</span>Confirm remaining warranty balance via VIN with CarMax</div>
+      </div>
+    </div>
+
+    <div class="car-card">
+      <div class="card-header">
+        <div class="card-car-num">Car #2</div>
+        <div class="card-title">2025 Toyota RAV4 XLE · FWD</div>
+        <div class="card-vitals">~20K mi · $30,998 · Gray/Gray · NJ rental fleet origin</div>
+      </div>
+      <div class="card-body">
+        <div class="pc-section-label pros">Pros</div>
+        <div class="pc-item"><span class="pc-icon pro">✓</span>Only car with confirmed heated front seats — directly addresses Nancy's top priority</div>
+        <div class="pc-item"><span class="pc-icon pro">✓</span>Heated steering wheel also included (Cold Weather Package)</div>
+        <div class="pc-item"><span class="pc-icon pro">✓</span>Lowest mileage of the three (~20K)</div>
+        <div class="pc-item"><span class="pc-icon pro">✓</span>Best highway MPG: 27/35</div>
+        <div class="pc-item"><span class="pc-icon pro">✓</span>No accidents or damage reported</div>
+        <div class="pc-item"><span class="pc-icon pro">✓</span>No open recalls confirmed</div>
+        <div class="pc-item"><span class="pc-icon pro">✓</span>2025 platform reliability projection is strong</div>
+        <div class="pc-item"><span class="pc-icon pro">✓</span>Youngest car in the group — in service since Apr 2025</div>
+
+        <div class="pc-section-label cons">Cons</div>
+        <div class="pc-item"><span class="pc-icon con">✗</span>AutoCheck confirms formal rental fleet registration — titled as a rental vehicle in Newark, NJ. Not a private person's car. Driven by an unknown number of renters over 10+ months.</div>
+        <div class="pc-item"><span class="pc-icon con">✗</span>Zero service records in AutoCheck — no documented oil changes, inspections, or maintenance during the rental period</div>
+        <div class="pc-item"><span class="pc-icon con">✗</span>FWD only — minor consideration for heavy snow, not Nancy's stated concern</div>
+        <div class="pc-item"><span class="pc-icon con">✗</span>No sunroof</div>
+
+        <div class="pc-section-label flags">Things to verify</div>
+        <div class="pc-item"><span class="pc-icon flag">!</span>Ask CarMax specifically: what maintenance was performed during the rental period, and do they have service records from the rental company?</div>
+        <div class="pc-item"><span class="pc-icon flag">!</span>CarMax's 125-point inspection applies — ask to see the full inspection report before deciding</div>
+        <div class="pc-item"><span class="pc-icon flag">!</span>Confirm remaining manufacturer warranty via VIN — rental use may affect transferability</div>
+      </div>
+    </div>
+
+    <div class="car-card">
+      <div class="card-header">
+        <div class="card-car-num">Car #3</div>
+        <div class="card-title">2022 Toyota RAV4 XLE · AWD</div>
+        <div class="card-vitals">~30K mi · $28,998 · Red/Black · Damascus MD owner</div>
+      </div>
+      <div class="card-body">
+        <div class="pc-section-label pros">Pros</div>
+        <div class="pc-item"><span class="pc-icon pro">✓</span>Best-documented service history of the three — 8 consistent records, regular oil changes and multi-point inspections every 4–6K miles</div>
+        <div class="pc-item"><span class="pc-icon pro">✓</span>Comprehensive April 2025 service (24,986 miles) — HVAC, battery, engine, transmission, brakes, driveline, all fluids serviced</div>
+        <div class="pc-item"><span class="pc-icon pro">✓</span>Single personal owner in Damascus, MD — known-area car</div>
+        <div class="pc-item"><span class="pc-icon pro">✓</span>Lowest price — ~$2,000–$3,000 less than the 2025 options</div>
+        <div class="pc-item"><span class="pc-icon pro">✓</span>AWD, clean title, no open recalls confirmed</div>
+        <div class="pc-item"><span class="pc-icon pro">✓</span>Low average annual mileage (&lt;9K/yr)</div>
+        <div class="pc-item"><span class="pc-icon pro">✓</span>Tow hitch installed (not on others)</div>
+
+        <div class="pc-section-label cons">Cons</div>
+        <div class="pc-item"><span class="pc-icon con">✗</span>Minor collision reported Sep 2022 — left-side damage, 2 months after purchase. Classified as minor, no airbag deployment or structural damage, but it is on record.</div>
+        <div class="pc-item"><span class="pc-icon con">✗</span>No heated seats — Nancy's top comfort priority is unmet</div>
+        <div class="pc-item"><span class="pc-icon con">✗</span>Oldest model year — basic Toyota warranty likely expired or very close to it</div>
+        <div class="pc-item"><span class="pc-icon con">✗</span>Toyota Safety Sense 2.0 vs 2.5+ on the 2025s</div>
+        <div class="pc-item"><span class="pc-icon con">✗</span>No sunroof</div>
+
+        <div class="pc-section-label flags">Things to verify</div>
+        <div class="pc-item"><span class="pc-icon flag">!</span>Ask CarMax for details on the Sep 2022 collision repair — what was repaired, by whom, and is there documentation?</div>
+        <div class="pc-item"><span class="pc-icon flag">!</span>Confirm exact remaining warranty status — basic 3yr/36K likely expired</div>
+        <div class="pc-item"><span class="pc-icon flag">!</span>Strongly consider CarMax MaxCare — price savings vs 2025 options could offset extended coverage cost</div>
+        <div class="pc-item"><span class="pc-icon flag">!</span>Corrected title on record (Apr 2023) — ask CarMax to confirm this was a routine lien correction</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Warranty -->
+  <div class="section-title"><span class="dot"></span> Warranty Overview</div>
+  <div class="warranty-grid">
+    <div class="warranty-card">
+      <div class="warranty-label">Car #1 · 2025 AWD</div>
+      <div class="warranty-title">VIN: 2T3P1RFV2SW500825</div>
+      <div class="warranty-row"><span class="wl">Basic (bumper-to-bumper)</span><span class="wv">3 yr / 36,000 mi</span></div>
+      <div class="warranty-row"><span class="wl">In service date</span><span class="wv">Nov 18, 2024</span></div>
+      <div class="warranty-row"><span class="wl">Basic expires approx.</span><span class="wv">Nov 2027 or 36K mi</span></div>
+      <div class="warranty-row"><span class="wl">Powertrain</span><span class="wv">5 yr / 60,000 mi</span></div>
+      <div class="warranty-row"><span class="wl">Rust / corrosion</span><span class="wv">5 yr / unlimited mi</span></div>
+      <div class="warranty-row"><span class="wl">CarMax MaxCare</span><span class="wv">Available for purchase</span></div>
+      <div class="warranty-note">Solid warranty runway. In service Nov 2024 means basic coverage runs to ~Nov 2027 or 36K miles. At ~27K miles, powertrain (5yr/60K) is well within range. Duplicate title event (Feb 2026) should be confirmed as non-impacting on coverage transfer.</div>
+    </div>
+    <div class="warranty-card">
+      <div class="warranty-label">Car #2 · 2025 FWD</div>
+      <div class="warranty-title">VIN: 2T3W1RFV6SC329896</div>
+      <div class="warranty-row"><span class="wl">Basic (bumper-to-bumper)</span><span class="wv">3 yr / 36,000 mi</span></div>
+      <div class="warranty-row"><span class="wl">In service date</span><span class="wv">Apr 21, 2025</span></div>
+      <div class="warranty-row"><span class="wl">Basic expires approx.</span><span class="wv">Apr 2028 or 36K mi</span></div>
+      <div class="warranty-row"><span class="wl">Powertrain</span><span class="wv">5 yr / 60,000 mi</span></div>
+      <div class="warranty-row"><span class="wl">Rust / corrosion</span><span class="wv">5 yr / unlimited mi</span></div>
+      <div class="warranty-row"><span class="wl">CarMax MaxCare</span><span class="wv">Available for purchase</span></div>
+      <div class="warranty-note">Most warranty time remaining of the three — in service Apr 2025, basic runs to ~Apr 2028. At ~20K miles, powertrain coverage (to 60K) is well active. Important caveat: confirm with CarMax whether Toyota's warranty transfers when purchased from a rental fleet. Some manufacturers restrict this.</div>
+    </div>
+    <div class="warranty-card">
+      <div class="warranty-label">Car #3 · 2022 AWD</div>
+      <div class="warranty-title">VIN: 2T3P1RFV2NW294524</div>
+      <div class="warranty-row"><span class="wl">Basic (bumper-to-bumper)</span><span class="wv">3 yr / 36,000 mi</span></div>
+      <div class="warranty-row"><span class="wl">In service date</span><span class="wv">Jul 25, 2022</span></div>
+      <div class="warranty-row"><span class="wl">Basic expires approx.</span><span class="wv">⚠ Jul 2025 — likely expired</span></div>
+      <div class="warranty-row"><span class="wl">Powertrain</span><span class="wv">5 yr / 60,000 mi</span></div>
+      <div class="warranty-row"><span class="wl">Powertrain expires approx.</span><span class="wv">Jul 2027 or 60K mi</span></div>
+      <div class="warranty-row"><span class="wl">Rust / corrosion</span><span class="wv">5 yr / unlimited mi</span></div>
+      <div class="warranty-row"><span class="wl">CarMax MaxCare</span><span class="wv">Worth pricing — recommended</span></div>
+      <div class="warranty-note">Basic warranty expired approximately July 2025. Powertrain coverage (5yr/60K) active until ~Jul 2027 or 60K miles — and at ~30K miles, that coverage still has meaningful runway. CarMax MaxCare is worth pricing given the basic gap; the $2–3K savings vs the 2025 options could help offset it.</div>
+    </div>
+  </div>
+
+  <!-- Questions -->
+  <div class="questions-box">
+    <h3>Questions worth asking CarMax before deciding</h3>
+    <div class="q-item"><span class="q-num">1</span><strong>Car #1:</strong> The battery was replaced three separate times in under a year (Feb, Mar, and Nov 2025). What caused this — was there a diagnosed electrical issue, and has it been resolved?</div>
+    <div class="q-item"><span class="q-num">2</span><strong>Car #1:</strong> A duplicate title was issued in Feb 2026. What was the reason — is it purely administrative?</div>
+    <div class="q-item"><span class="q-num">3</span><strong>Car #2:</strong> AutoCheck shows zero service records during the rental period. Can CarMax provide documentation of any maintenance performed — oil changes, inspections — from the rental company?</div>
+    <div class="q-item"><span class="q-num">4</span><strong>Car #2:</strong> Does Toyota's manufacturer warranty transfer when a vehicle is purchased from a rental fleet? Please confirm via VIN.</div>
+    <div class="q-item"><span class="q-num">5</span><strong>Car #3:</strong> The Sep 2022 collision shows left-side damage. What repairs were performed, where, and is there documentation? Were any panels replaced or repainted?</div>
+    <div class="q-item"><span class="q-num">6</span><strong>All cars:</strong> What does CarMax MaxCare extended coverage cost for each vehicle, and what does it cover vs. the remaining manufacturer warranty?</div>
+    <div class="q-item"><span class="q-num">7</span><strong>Car #1 / general:</strong> For the car without heated seats — can CarMax install aftermarket heated seats, and if so, at what cost and with what warranty on the work?</div>
+  </div>
+
+  <!-- Full Specs -->
+  <div class="section-title"><span class="dot"></span> Full Specifications</div>
+  <table class="specs-table">
+    <thead>
+      <tr>
+        <th style="width:22%">Specification</th>
+        <th>Car #1 · 2025 AWD</th>
+        <th>Car #2 · 2025 FWD</th>
+        <th>Car #3 · 2022 AWD</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="group-row"><td colspan="4">Identity & History (AutoCheck Verified)</td></tr>
+      <tr><td>VIN</td><td>2T3P1RFV2SW500825</td><td>2T3W1RFV6SC329896</td><td>2T3P1RFV2NW294524</td></tr>
+      <tr><td>Stock #</td><td>28441802</td><td>28242785</td><td>28442848</td></tr>
+      <tr><td>Price</td><td>$31,998</td><td>$30,998</td><td>$28,998</td></tr>
+      <tr><td>Listed mileage</td><td>~27,000</td><td>~20,000</td><td>~30,000</td></tr>
+      <tr><td>Last AutoCheck odometer</td><td>22,044 (Nov 2025)</td><td>15,821 (Feb 2026)</td><td>24,986 (Apr 2025)</td></tr>
+      <tr><td>Color (Ext / Int)</td><td>White / Gray</td><td>Gray / Gray</td><td>Red / Black</td></tr>
+      <tr><td>Vehicle usage</td><td>Personal</td><td class="flag-text">Rental fleet (confirmed)</td><td>Personal</td></tr>
+      <tr><td>Owners</td><td>1</td><td>1 (rental company)</td><td>1</td></tr>
+      <tr><td>In service date</td><td>Nov 18, 2024</td><td>Apr 21, 2025</td><td>Jul 25, 2022</td></tr>
+      <tr><td>Titled in</td><td>Temple Hills, MD</td><td>Newark, NJ (rental)</td><td>Damascus, MD</td></tr>
+      <tr><td>Accidents / damage</td><td><span class="check">None reported</span></td><td><span class="check">None reported</span></td><td class="flag-text">Minor collision Sep 2022 (left side)</td></tr>
+      <tr><td>Open recalls</td><td><span class="check">None (AutoCheck)</span></td><td><span class="check">None (AutoCheck)</span></td><td><span class="check">None (AutoCheck)</span></td></tr>
+      <tr><td>Service records</td><td>9 reported</td><td class="flag-text">0 reported</td><td><span class="check">8 reported — thorough</span></td></tr>
+      <tr><td>Flood / frame damage</td><td><span class="check">None reported</span></td><td><span class="check">None reported</span></td><td><span class="check">None reported</span></td></tr>
+      <tr><td>Buyback eligible</td><td><span class="check">Yes</span></td><td><span class="check">Yes</span></td><td><span class="check">Yes</span></td></tr>
+      <tr><td>Additional history notes</td><td class="flag-text">Lien + Duplicate Title (Feb 2026)</td><td>Lien reported</td><td class="flag-text">Lien + Corrected Title (Apr 2023)</td></tr>
+
+      <tr class="group-row"><td colspan="4">Powertrain & Performance</td></tr>
+      <tr><td>Engine</td><td colspan="3">4-cyl, Gas, 2.5L (identical)</td></tr>
+      <tr><td>Horsepower</td><td colspan="3">203 hp @ 6,600 rpm (identical)</td></tr>
+      <tr><td>Torque</td><td colspan="3">184 lb-ft @ 5,000 rpm (identical)</td></tr>
+      <tr><td>Transmission</td><td colspan="3">Automatic (identical)</td></tr>
+      <tr><td>Drive type</td><td>All Wheel Drive</td><td>Front Wheel Drive</td><td>All Wheel Drive</td></tr>
+      <tr><td>MPG (city / hwy)</td><td>27 / 33</td><td>27 / 35</td><td>27 / 33</td></tr>
+      <tr><td>Fuel capacity</td><td colspan="3">14.5 gal (identical)</td></tr>
+      <tr><td>Towing capacity</td><td colspan="3">1,500 lbs (identical)</td></tr>
+
+      <tr class="group-row"><td colspan="4">Dimensions (Identical Across All Three)</td></tr>
+      <tr><td>L × W × H</td><td colspan="3">180.9" × 73" × 67"</td></tr>
+      <tr><td>Wheelbase</td><td colspan="3">105.9"</td></tr>
+      <tr><td>Driver leg room</td><td colspan="3">41"</td></tr>
+      <tr><td>Driver head room</td><td colspan="3">39.5"</td></tr>
+      <tr><td>Cargo capacity</td><td colspan="3">37.6 cu ft</td></tr>
+      <tr><td>Front tire size</td><td colspan="3">P225/65HR17</td></tr>
+
+      <tr class="group-row"><td colspan="4">Comfort & Convenience</td></tr>
+      <tr><td>Heated front seats</td><td><span class="cross">✗ Not listed</span></td><td><span class="check">✓ Yes (Cold Weather Pkg)</span></td><td><span class="cross">✗ Not listed</span></td></tr>
+      <tr><td>Heated steering wheel</td><td><span class="cross">✗ Not listed</span></td><td><span class="check">✓ Yes (Cold Weather Pkg)</span></td><td><span class="cross">✗ Not listed</span></td></tr>
+      <tr><td>Sunroof</td><td><span class="check">✓ Yes (installed upgrade)</span></td><td><span class="cross">✗ Not listed</span></td><td><span class="cross">✗ Not listed</span></td></tr>
+      <tr><td>Cold Weather Package</td><td><span class="cross">✗ No</span></td><td><span class="check">✓ Yes</span></td><td><span class="cross">✗ No</span></td></tr>
+      <tr><td>Air conditioning</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+      <tr><td>Power seat(s)</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+      <tr><td>Power windows / locks / mirrors</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+      <tr><td>Smart key</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+      <tr><td>WiFi hotspot</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+      <tr><td>Tow hitch</td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="check">✓ (installed upgrade)</span></td></tr>
+
+      <tr class="group-row"><td colspan="4">Entertainment</td></tr>
+      <tr><td>Android Auto</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+      <tr><td>Apple CarPlay</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+      <tr><td>AM/FM, Bluetooth, Aux, SiriusXM</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+
+      <tr class="group-row"><td colspan="4">Safety & Driver Assistance</td></tr>
+      <tr><td>Safety suite</td><td>Toyota Safety Sense 2.5+</td><td>Toyota Safety Sense 2.5+</td><td>Toyota Safety Sense 2.0</td></tr>
+      <tr><td>Adaptive cruise / lane departure / blind spot / cross-traffic / rear camera</td><td><span class="check">✓ All</span></td><td><span class="check">✓ All</span></td><td><span class="check">✓ All</span></td></tr>
+      <tr><td>ABS / traction control / airbags</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+      <tr><td>Rear defroster / daytime running lights / alloy wheels</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+
+      <tr class="group-row"><td colspan="4">CarMax Inspection</td></tr>
+      <tr><td>125-point inspection</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+      <tr><td>Tires & wheels checked (15 ways)</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+      <tr><td>Deep cleaned interior</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+      <tr><td>Cosmetic photos</td><td>None taken (noted clean)</td><td>Not specified</td><td>Not specified</td></tr>
+    </tbody>
+  </table>
+
+  <!-- Links -->
+  <div class="section-title"><span class="dot"></span> CarMax Vehicle History Links</div>
+  <div class="links-row">
+    <a class="carmax-link" href="https://www.carmax.com/car/28441802/vehicle-history" target="_blank">
+      <div class="cl-label">Car #1 · Vehicle History</div>
+      <div class="cl-name">2025 RAV4 XLE AWD — $31,998</div>
+      <div class="cl-vin">VIN: 2T3P1RFV2SW500825</div>
+      <div class="cl-arrow">→</div>
+    </a>
+    <a class="carmax-link" href="https://www.carmax.com/car/28242785/vehicle-history" target="_blank">
+      <div class="cl-label">Car #2 · Vehicle History</div>
+      <div class="cl-name">2025 RAV4 XLE FWD — $30,998</div>
+      <div class="cl-vin">VIN: 2T3W1RFV6SC329896</div>
+      <div class="cl-arrow">→</div>
+    </a>
+    <a class="carmax-link" href="https://www.carmax.com/car/28442848/vehicle-history" target="_blank">
+      <div class="cl-label">Car #3 · Vehicle History</div>
+      <div class="cl-name">2022 RAV4 XLE AWD — $28,998</div>
+      <div class="cl-vin">VIN: 2T3P1RFV2NW294524</div>
+      <div class="cl-arrow">→</div>
+    </a>
+  </div>
+
+  <footer>
+    <strong>Notes & Disclaimers:</strong> All data sourced from CarMax listings, the uploaded vehicle comparison document, and Experian AutoCheck vehicle history reports run March 19, 2026. Prices exclude tax, title, tags, and $199 dealer processing charge. Reliability assessments based on publicly available Consumer Reports summaries — full scores require a CR subscription. Warranty dates are estimated from AutoCheck in-service dates and standard Toyota warranty terms; confirm exact remaining coverage with CarMax via VIN before purchase. AutoCheck reports note what has been reported to Experian — not all events are captured by all reporting systems. A professional pre-purchase inspection is always advisable. This document is a decision-support reference only.
+  </footer>
+
+</div>
+</body>
+</html>
